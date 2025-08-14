@@ -1,0 +1,81 @@
+/* Contenedor principal con grid para posicionar los cuadros grandes en cruz */
+main {
+  display: grid;
+  grid-template-columns: 150px 150px 150px;
+  grid-template-rows: 150px 150px 150px;
+  gap: 50px;
+  justify-content: center;
+  align-content: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ubicación de cada cuadro grande en el grid */
+.grande1 { grid-column: 1; grid-row: 1; }
+.grande2 { grid-column: 3; grid-row: 1; }
+.grande3 { grid-column: 2; grid-row: 2; }
+.grande4 { grid-column: 1; grid-row: 3; }
+.grande5 { grid-column: 3; grid-row: 3; }
+
+/* Estilo común para cuadros grandes */
+.cuadro {
+  border: 2px solid #064663;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 10px;
+  box-sizing: border-box;
+  width: 150px;
+  height: 150px;
+  background-color: #f9f9f9;
+}
+
+/* Ubicación de cuadros pequeños dentro de cuadros grandes (solo 5 cuadros pequeños) */
+/* Usamos la clase peque1 a peque5 */
+.peque1 { grid-column: 1; grid-row: 1; background-color: #064663; }
+.peque2 { grid-column: 3; grid-row: 1; background-color: #064663; }
+.peque3 { grid-column: 2; grid-row: 2; background-color: #064663; }
+.peque4 { grid-column: 1; grid-row: 3; background-color: #064663; }
+.peque5 { grid-column: 3; grid-row: 3; background-color: #064663; }
+
+/* Ajuste para cuadro grande3 que tiene más cuadros pequeños */
+/* Distribuimos sus cuadros pequeños en grid automático */
+.grande3 {
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+}
+
+/* Tamaño y estilo de cuadros pequeños */
+.cuadro article {
+  border: 1px solid #a32828;
+  background-color: #064663;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+/* Para cuadros pequeños normales */
+.grande1 article,
+.grande2 article,
+.grande4 article,
+.grande5 article {
+  width: 30px;
+  height: 30px;
+}
+
+/* Para los pequeños en cuadro grande3 */
+.grande3 article {
+  width: 30px;
+  height: 30px;
+}
+
+/* Opcional: quitar el texto si solo quieres cuadros */
+.cuadro article {
+  user-select: none;
+}

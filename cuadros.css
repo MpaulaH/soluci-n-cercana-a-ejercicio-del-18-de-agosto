@@ -1,0 +1,94 @@
+main {
+  display: grid;
+  grid-template-columns: 150px 150px 150px;
+  grid-template-rows: 150px 150px 150px;
+  gap: 80px;
+  justify-content: center;
+  align-content: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.grande1 { grid-column: 1; grid-row: 1; }
+.grande2 { grid-column: 3; grid-row: 1; }
+.grande3 { grid-column: 2; grid-row: 2; }
+.grande4 { grid-column: 1; grid-row: 3; }
+.grande5 { grid-column: 3; grid-row: 3; }
+
+/* Cuadros grandes con borde */
+.cuadro {
+  border: 2px solid #064663;
+  width: 150px;
+  height: 150px;
+  box-sizing: border-box;
+  position: relative;
+  background-color: #f9f9f9;
+}
+
+/* Contenedor flex para cuadros pequeños en cuadros grandes */
+.cuadro:not(.grande3) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+/* Cuadros pequeños normales */
+.cuadro:not(.grande3) article {
+  background-color: #064663;
+  border: 1px solid #a32828;
+  width: 30px;
+  height: 30px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
+
+/* Posicionamiento específico para los cuadros pequeños */
+.grande1 .peque1, .grande2 .peque1, .grande4 .peque1, .grande5 .peque1 {
+  align-self: flex-start;
+}
+
+.grande1 .peque2, .grande2 .peque2, .grande4 .peque2, .grande5 .peque2 {
+  align-self: flex-start;
+}
+
+.grande1 .peque3, .grande2 .peque3, .grande4 .peque3, .grande5 .peque3 {
+  margin: auto;
+}
+
+.grande1 .peque4, .grande2 .peque4, .grande4 .peque4, .grande5 .peque4 {
+  align-self: flex-end;
+}
+
+.grande1 .peque5, .grande2 .peque5, .grande4 .peque5, .grande5 .peque5 {
+  align-self: flex-end;
+}
+
+/* Para cuadro central con muchos cuadros pequeños */
+.grande3 {
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  grid-template-rows: repeat(3, 30px);
+  gap: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* Cuadros pequeños cuadro central */
+.grande3 article {
+  background-color: #064663;
+  border: 1px solid #a32828;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+}
